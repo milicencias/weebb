@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración de Marquesina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes bgAnimation {
+            0% { background-position: 0%; }
+            50% { background-position: 150%; }
+            100% { background-position: 300%; }
+        }
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .bg-animate {
+            background-size: 300% 100%;
+            animation: bgAnimation 3.5s linear infinite;
+        }
+        .marquee-scroll {
+            animation: marqueeScroll 15s linear infinite;
+        }
+        .marquee-scroll:hover {
+            animation-play-state: paused;
+        }
+        .fade-in-out {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide-vertical {
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+        }
+        .pause {
+            animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-scroll, .bg-animate {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-6 text-center">Demostración de Componente de Marquesina</h1>
+        
+        <div class="space-y-8">
+            <!-- Panel de control -->
+            <div class="bg-white p-4 rounded-lg shadow">
+                <h2 class="text-lg font-bold mb-3">Configuración de Animación</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Animación</label>
+                        <select 
+                            id="animationType"
+                            class="w-full p-2 border border-gray-300 rounded-md"
+                        >
+                            <option value="scroll">Desplazamiento Horizontal</option>
+                            <option value="fade">Fundido</option>
+                            <option value="slide">Deslizamiento Vertical</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Velocidad</label>
+                        <input 
+                            type="range" 
+                            id="speed"
+                            min="5" 
+                            max="30" 
+                            value="15" 
+                            class="w-full"
+                        />
+                        <div class="text-xs text-gray-500 text-center" id="speedValue">15 segundos</div>
+                    </div>
+                    <div class="flex items-center">
+                        <input 
+                            type="checkbox" 
+                            id="showIcons" 
+                            class="mr-2"
+                        />
+                        <label for="showIcons" class="text-sm font-medium text-gray-700">Mostrar Iconos</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 1: Marquesina Estándar -->
+            <div>
+                <h2 class="text-lg font-bold mb-2">Marquesina Promocional Estándar</h2>
+                <div id="example1" class="w-full overflow-hidden bg-gradient-to-r from-blue-600 via-blue-800 to-blue-600 bg-animate">
+                    <div class="relative">
+                        <ul class="flex whitespace-nowrap marquee-scroll text-white text-sm font-bold py-2">
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Licencias 100% originales y verificadas</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Soporte técnico incluido en todas tus compras</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Entrega inmediata de tu licencia original tras la compra</strong>
+                            </li>
+                            <li class="inline-block px-5">
+                                <span class="icon-placeholder"></span>
+                                <strong>Más de 50.000 clientes satisfechos con nuestras apps a precios increibles</strong>
+                            </li>
+                            
+                            <!-- Duplicados para el efecto continuo -->
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Licencias 100% originales y verificadas</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Soporte técnico incluido en todas tus compras</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Entrega inmediata de tu licencia original tras la compra</strong>
+                            </li>
+                            <li class="inline-block px-5" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Más de 50.000 clientes satisfechos con nuestras apps a precios increibles</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 2: Marquesina de Ofertas -->
+            <div>
+                <h2 class="text-lg font-bold mb-2">Marquesina de Ofertas Especiales</h2>
+                <div id="example2" class="w-full overflow-hidden bg-gradient-to-r from-green-600 via-green-700 to-green-600 bg-animate">
+                    <div class="relative">
+                        <ul class="flex whitespace-nowrap marquee-scroll text-white text-sm font-bold py-2">
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>¡50% de descuento en Windows 11 Pro!</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Oferta especial: Office 365 + Windows 11 por solo $99</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Promoción por tiempo limitado en licencias Adobe</strong>
+                            </li>
+                            <li class="inline-block px-5">
+                                <span class="icon-placeholder"></span>
+                                <strong>Compra ahora y recibe un 10% adicional en tu próxima compra</strong>
+                            </li>
+                            
+                            <!-- Duplicados para el efecto continuo -->
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>¡50% de descuento en Windows 11 Pro!</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Oferta especial: Office 365 + Windows 11 por solo $99</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Promoción por tiempo limitado en licencias Adobe</strong>
+                            </li>
+                            <li class="inline-block px-5" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Compra ahora y recibe un 10% adicional en tu próxima compra</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 3: Marquesina de Noticias (Tema Oscuro) -->
+            <div>
+                <h2 class="text-lg font-bold mb-2">Marquesina de Noticias (Tema Oscuro)</h2>
+                <div id="example3" class="w-full overflow-hidden bg-gradient-to-r from-gray-800 via-gray-900 to-gray-800 bg-animate">
+                    <div class="relative">
+                        <ul class="flex whitespace-nowrap marquee-scroll text-white text-sm font-bold py-2">
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Nueva versión de Windows 11 disponible</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Microsoft lanza Office 2025 con IA integrada</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Actualización de seguridad importante para todos los productos</strong>
+                            </li>
+                            <li class="inline-block px-5">
+                                <span class="icon-placeholder"></span>
+                                <strong>Nuevas licencias de Adobe Creative Cloud ya disponibles</strong>
+                            </li>
+                            
+                            <!-- Duplicados para el efecto continuo -->
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Nueva versión de Windows 11 disponible</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Microsoft lanza Office 2025 con IA integrada</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Actualización de seguridad importante para todos los productos</strong>
+                            </li>
+                            <li class="inline-block px-5" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Nuevas licencias de Adobe Creative Cloud ya disponibles</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplo 4: Alertas Importantes -->
+            <div>
+                <h2 class="text-lg font-bold mb-2">Alertas Importantes</h2>
+                <div id="example4" class="w-full overflow-hidden bg-gradient-to-r from-red-600 via-red-700 to-red-600 bg-animate">
+                    <div class="relative">
+                        <ul class="flex whitespace-nowrap marquee-scroll text-white text-sm font-bold py-2">
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>¡Importante! Actualización de seguridad disponible</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal">
+                                <span class="icon-placeholder"></span>
+                                <strong>Revisa tu correo para instrucciones de activación</strong>
+                            </li>
+                            <li class="inline-block px-5">
+                                <span class="icon-placeholder"></span>
+                                <strong>Servicio de soporte disponible 24/7</strong>
+                            </li>
+                            
+                            <!-- Duplicados para el efecto continuo -->
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>¡Importante! Actualización de seguridad disponible</strong>
+                            </li>
+                            <li class="inline-block px-5 after:content-['•'] after:ml-5 after:text-white after:font-normal" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Revisa tu correo para instrucciones de activación</strong>
+                            </li>
+                            <li class="inline-block px-5" aria-hidden="true">
+                                <span class="icon-placeholder"></span>
+                                <strong>Servicio de soporte disponible 24/7</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const animationTypeSelect = document.getElementById('animationType');
+        const speedInput = document.getElementById('speed');
+        const speedValueDisplay = document.getElementById('speedValue');
+        const showIconsCheckbox = document.getElementById('showIcons');
+        
+        // Ejemplos
+        const examples = [
+            document.getElementById('example1'),
+            document.getElementById('example2'),
+            document.getElementById('example3'),
+            document.getElementById('example4')
+        ];
+        
+        // Mensajes para cada ejemplo
+        const messages = [
+            [
+                "Licencias 100% originales y verificadas",
+                "Soporte técnico incluido en todas tus compras",
+                "Entrega inmediata de tu licencia original tras la compra",
+                "Más de 50.000 clientes satisfechos con nuestras apps a precios increibles"
+            ],
+            [
+                "¡50% de descuento en Windows 11 Pro!",
+                "Oferta especial: Office 365 + Windows 11 por solo $99",
+                "Promoción por tiempo limitado en licencias Adobe",
+                "Compra ahora y recibe un 10% adicional en tu próxima compra"
+            ],
+            [
+                "Nueva versión de Windows 11 disponible",
+                "Microsoft lanza Office 2025 con IA integrada",
+                "Actualización de seguridad importante para todos los productos",
+                "Nuevas licencias de Adobe Creative Cloud ya disponibles"
+            ],
+            [
+                "¡Importante! Actualización de seguridad disponible",
+                "Revisa tu correo para instrucciones de activación",
+                "Servicio de soporte disponible 24/7"
+            ]
+        ];
+        
+        // Iconos SVG
+        const icons = [
+            '<svg class="inline-block w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>',
+            '<svg class="inline-block w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>',
+            '<svg class="inline-block w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>',
+            '<svg class="inline-block w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 5a3 3 0 015-2.236A3 3 0 0114.83 6H16a2 2 0 110 4h-5V9a1 1 0 10-2 0v1H4a2 2 0 110-4h1.17C5.06 5.687 5 5.35 5 5zm4 1V5a1 1 0 10-1 1h1zm3 0a1 1 0 10-1-1v1h1z" clip-rule="evenodd"></path><path d="M9 11H3v5a2 2 0 002 2h4v-7zm2 7h4a2 2 0 002-2v-5h-6v7z"></path></svg>'
+        ];
+        
+        // Variables para la animación de tipo fade/slide
+        let activeIndices = [0, 0, 0, 0];
+        let intervals = [];
+        
+        // Función para actualizar la visualización de la velocidad
+        speedInput.addEventListener('input', () => {
+            const speed = speedInput.value;
+            speedValueDisplay.textContent = `${speed} segundos`;
+            updateAnimationSpeed(speed);
+        });
+        
+        // Función para mostrar/ocultar iconos
+        showIconsCheckbox.addEventListener('change', () => {
+            const showIcons = showIconsCheckbox.checked;
+            document.querySelectorAll('.icon-placeholder').forEach((placeholder, index) => {
+                placeholder.innerHTML = showIcons ? icons[index % icons.length] : '';
+            });
+        });
+        
+        // Función para cambiar el tipo de animación
+        animationTypeSelect.addEventListener('change', () => {
+            const animationType = animationTypeSelect.value;
+            updateAnimationType(animationType);
+        });
+        
+        // Función para actualizar la velocidad de la animación
+        function updateAnimationSpeed(speed) {
+            if (animationTypeSelect.value === 'scroll') {
+                document.querySelectorAll('.marquee-scroll').forEach(el => {
+                    el.style.animationDuration = `${speed}s`;
+                });
+            } else {
+                // Para fade y slide, actualizar los intervalos
+                clearAllIntervals();
+                if (animationTypeSelect.value !== 'scroll') {
+                    setupFadeOrSlideAnimation(animationTypeSelect.value, speed);
+                }
+            }
+        }
+        
+        // Función para actualizar el tipo de animación
+        function updateAnimationType(type) {
+            clearAllIntervals();
+            
+            examples.forEach((example, exampleIndex) => {
+                const container = example.querySelector('.relative');
+                
+                if (type === 'scroll') {
+                    // Restaurar la animación de desplazamiento
+                    container.innerHTML = createScrollMarkup(messages[exampleIndex], showIconsCheckbox.checked);
+                } else {
+                    // Configurar animación de fade o slide
+                    container.innerHTML = createFadeOrSlideMarkup(messages[exampleIndex], showIconsCheckbox.checked);
+                }
+            });
+            
+            if (type !== 'scroll') {
+                setupFadeOrSlideAnimation(type, speedInput.value);
+            }
+        }
+        
+        // Función para crear el markup de desplazamiento
+        function createScrollMarkup(messages, showIcons) {
+            const lastIndex = messages.length - 1;
+            let html = '<ul class="flex whitespace-nowrap marquee-scroll text-white text-sm font-bold py-2">';
+            
+            // Mensajes originales
+            messages.forEach((message, index) => {
+                const iconHtml = showIcons ? icons[index % icons.length] : '';
+                html += `
+                    <li class="inline-block px-5 ${index !== lastIndex ? "after:content-['•'] after:ml-5 after:text-white after:font-normal" : ''}">
+                        <span class="icon-placeholder">${iconHtml}</span>
+                        <strong>${message}</strong>
+                    </li>
+                `;
+            });
+            
+            // Mensajes duplicados
+            messages.forEach((message, index) => {
+                const iconHtml = showIcons ? icons[index % icons.length] : '';
+                html += `
+                    <li class="inline-block px-5 ${index !== lastIndex ? "after:content-['•'] after:ml-5 after:text-white after:font-normal" : ''}" aria-hidden="true">
+                        <span class="icon-placeholder">${iconHtml}</span>
+                        <strong>${message}</strong>
+                    </li>
+                `;
+            });
+            
+            html += '</ul>';
+            return html;
+        }
+        
+        // Función para crear el markup de fade o slide
+        function createFadeOrSlideMarkup(messages, showIcons) {
+            let html = '<div class="relative h-8 overflow-hidden py-2">';
+            
+            messages.forEach((message, index) => {
+                const iconHtml = showIcons ? icons[index % icons.length] : '';
+                html += `
+                    <div class="message-item absolute w-full text-center transition-all duration-500 ease-in-out opacity-0" data-index="${index}">
+                        <span class="icon-placeholder">${iconHtml}</span>
+                        <strong>${message}</strong>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            return html;
+        }
+        
+        // Función para configurar la animación de fade o slide
+        function setupFadeOrSlideAnimation(type, speed) {
+            examples.forEach((example, exampleIndex) => {
+                const messageItems = example.querySelectorAll('.message-item');
+                if (messageItems.length === 0) return;
+                
+                // Mostrar el primer mensaje
+                updateMessageVisibility(messageItems, 0, type);
+                
+                // Configurar el intervalo para cambiar los mensajes
+                const interval = setInterval(() => {
+                    activeIndices[exampleIndex] = (activeIndices[exampleIndex] + 1) % messageItems.length;
+                    updateMessageVisibility(messageItems, activeIndices[exampleIndex], type);
+                }, (speed * 1000) / messageItems.length);
+                
+                intervals.push(interval);
+            });
+        }
+        
+        // Función para actualizar la visibilidad de los mensajes
+        function updateMessageVisibility(messageItems, activeIndex, type) {
+            messageItems.forEach((item, index) => {
+                if (index === activeIndex) {
+                    item.classList.add('opacity-100');
+                    if (type === 'slide') {
+                        item.classList.add('translate-y-0');
+                        item.classList.remove('translate-y-full', '-translate-y-full');
+                    }
+                } else {
+                    item.classList.remove('opacity-100');
+                    if (type === 'slide') {
+                        if (index < activeIndex) {
+                            item.classList.add('-translate-y-full');
+                            item.classList.remove('translate-y-0', 'translate-y-full');
+                        } else {
+                            item.classList.add('translate-y-full');
+                            item.classList.remove('translate-y-0', '-translate-y-full');
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Función para limpiar todos los intervalos
+        function clearAllIntervals() {
+            intervals.forEach(interval => clearInterval(interval));
+            intervals = [];
+        }
+        
+        // Inicializar con la configuración predeterminada
+        updateAnimationType('scroll');
+        updateAnimationSpeed(speedInput.value);
+    </script>
+</body>
+</html>

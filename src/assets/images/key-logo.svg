@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <!-- Dots and splash elements -->
+  <circle cx="360" cy="260" r="40" fill="#00d8ff" />
+  <circle cx="400" cy="350" r="60" fill="#00b8ff" />
+  <path d="M320 400 C250 350 200 300 230 250 C260 200 300 220 350 260 C380 290 390 320 400 350" fill="#4cd964" />
+  <circle cx="360" cy="260" r="10" fill="#4cd964" />
+  <circle cx="380" cy="280" r="6" fill="#4cd964" />
+  <circle cx="330" cy="240" r="8" fill="#4cd964" />
+  <circle cx="310" cy="270" r="5" fill="#4cd964" />
+  
+  <!-- Key body with gradient -->
+  <defs>
+    <linearGradient id="keyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4cd964" />
+      <stop offset="40%" stop-color="#00b8ff" />
+      <stop offset="100%" stop-color="#0055ff" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main key shape -->
+  <path d="M350 500 L650 200 C670 180 690 180 710 200 L750 240 C770 260 770 280 750 300 L720 330 L680 290 L650 320 L690 360 L660 390 L620 350 L590 380 L630 420 L600 450 L400 650 C380 670 360 670 340 650 L300 610 C280 590 280 570 300 550 L350 500 Z" fill="url(#keyGradient)" />
+  
+  <!-- Key hole -->
+  <circle cx="350" cy="550" r="50" fill="white" />
+  
+  <!-- Keyhole detail -->
+  <circle cx="500" cy="400" r="25" fill="white" />
+</svg>

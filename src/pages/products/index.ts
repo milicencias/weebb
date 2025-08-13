@@ -1,0 +1,11 @@
+export { default as MacOSPage } from './MacOS';
+export { default as OfficePage } from './Office';
+export { default as WindowsPage } from './Windows';
+export { default as AdobePage } from './Adobe';
+export { default as AutodeskPage } from './Autodesk';
+export { default as AntivirusPage } from './Antivirus';
+export { default as ProjectPage } from './Project';
+export { default as VisioPage } from './Visio';
+export { default as ServiciosPage } from './Servicios';
+export { default as EngineeringPage } from './Engineering';
+export { default as DesignPage } from './Design';

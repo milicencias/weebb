@@ -1,0 +1,386 @@
+:root {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  --jdgm-primary-color: #2CB1E2;
+  --jdgm-secondary-color: rgba(44, 177, 226, .1);
+  --jdgm-star-color: #FFD623;
+  --jdgm-write-review-text-color: white;
+  --jdgm-write-review-bg-color: #2CB1E2;
+  --jdgm-paginate-color: #2CB1E2;
+  --jdgm-border-radius: 10;
+  --jdgm-reviewer-name-color: #2CB1E2;
+  --wp-admin-theme-color: #007cba;
+  --wp-admin-theme-color--rgb: 0,124,186;
+  --wp-admin-theme-color-darker-10: #006ba1;
+  --wp-admin-theme-color-darker-10--rgb: 0,107,161;
+  --wp-admin-theme-color-darker-20: #005a87;
+  --wp-admin-theme-color-darker-20--rgb: 0,90,135;
+  --wp-admin-border-width-focus: 2px;
+  --wp-block-synced-color: #7a00df;
+  --wp-block-synced-color--rgb: 122,0,223;
+  --wp-bound-block-color: var(--wp-block-synced-color);
+  --wp--preset--font-size--normal: 16px;
+  --wp--preset--font-size--huge: 42px;
+  --flatsome-scroll-padding-top: calc(var(--flatsome--header--sticky-height, 0px) + var(--wp-admin--admin-bar--height, 0px));
+  --primary-color: #3997de;
+  --fs-color-primary: #3997de;
+  --fs-color-secondary: #070768;
+  --fs-color-success: #5eb10b;
+  --fs-color-alert: #f62727;
+  --fs-experimental-link-color: #1689e8;
+  --fs-experimental-link-color-hover: #1d2dbd;
+  --wpforms-field-border-radius: 3px;
+  --wpforms-field-border-style: solid;
+  --wpforms-field-border-size: 1px;
+  --wpforms-field-background-color: #ffffff;
+  --wpforms-field-border-color: rgba(0, 0, 0, .25);
+  --wpforms-field-border-color-spare: rgba(0, 0, 0, .25);
+  --wpforms-field-text-color: rgba(0, 0, 0, .7);
+  --wpforms-field-menu-color: #ffffff;
+  --wpforms-label-color: rgba(0, 0, 0, .85);
+  --wpforms-label-sublabel-color: rgba(0, 0, 0, .55);
+  --wpforms-label-error-color: #d63637;
+  --wpforms-button-border-radius: 3px;
+  --wpforms-button-border-style: none;
+  --wpforms-button-border-size: 1px;
+  --wpforms-button-background-color: #066aab;
+  --wpforms-button-border-color: #066aab;
+  --wpforms-button-text-color: #ffffff;
+  --wpforms-page-break-color: #066aab;
+  --wpforms-background-image: none;
+  --wpforms-background-position: center center;
+  --wpforms-background-repeat: no-repeat;
+  --wpforms-background-size: cover;
+  --wpforms-background-width: 100px;
+  --wpforms-background-height: 100px;
+  --wpforms-background-color: rgba(0, 0, 0, 0);
+  --wpforms-background-url: none;
+  --wpforms-container-padding: 0px;
+  --wpforms-container-border-style: none;
+  --wpforms-container-border-width: 1px;
+  --wpforms-container-border-color: #000000;
+  --wpforms-container-border-radius: 3px;
+  --wpforms-field-size-input-height: 43px;
+  --wpforms-field-size-input-spacing: 15px;
+  --wpforms-field-size-font-size: 16px;
+  --wpforms-field-size-line-height: 19px;
+  --wpforms-field-size-padding-h: 14px;
+  --wpforms-field-size-checkbox-size: 16px;
+  --wpforms-field-size-sublabel-spacing: 5px;
+  --wpforms-field-size-icon-size: 1;
+  --wpforms-label-size-font-size: 16px;
+  --wpforms-label-size-line-height: 19px;
+  --wpforms-label-size-sublabel-font-size: 14px;
+  --wpforms-label-size-sublabel-line-height: 17px;
+  --wpforms-button-size-font-size: 17px;
+  --wpforms-button-size-height: 41px;
+  --wpforms-button-size-padding-h: 15px;
+  --wpforms-button-size-margin-top: 10px;
+  --wpforms-container-shadow-size-box-shadow: none;
+  --wp--preset--aspect-ratio--square: 1;
+  --wp--preset--aspect-ratio--4-3: 4/3;
+  --wp--preset--aspect-ratio--3-4: 3/4;
+  --wp--preset--aspect-ratio--3-2: 3/2;
+  --wp--preset--aspect-ratio--2-3: 2/3;
+  --wp--preset--aspect-ratio--16-9: 16/9;
+  --wp--preset--aspect-ratio--9-16: 9/16;
+  --wp--preset--color--black: #000000;
+  --wp--preset--color--cyan-bluish-gray: #abb8c3;
+  --wp--preset--color--white: #ffffff;
+  --wp--preset--color--pale-pink: #f78da7;
+  --wp--preset--color--vivid-red: #cf2e2e;
+  --wp--preset--color--luminous-vivid-orange: #ff6900;
+  --wp--preset--color--luminous-vivid-amber: #fcb900;
+  --wp--preset--color--light-green-cyan: #7bdcb5;
+  --wp--preset--color--vivid-green-cyan: #00d084;
+  --wp--preset--color--pale-cyan-blue: #8ed1fc;
+  --wp--preset--color--vivid-cyan-blue: #0693e3;
+  --wp--preset--color--vivid-purple: #9b51e0;
+  --wp--preset--color--primary: #3997de;
+  --wp--preset--color--secondary: #070768;
+  --wp--preset--color--success: #5eb10b;
+  --wp--preset--color--alert: #f62727;
+  --wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6, 147, 227, 1) 0%,rgb(155, 81, 224) 100%);
+  --wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122, 220, 180) 0%,rgb(0, 208, 130) 100%);
+  --wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252, 185, 0, 1) 0%,rgba(255, 105, 0, 1) 100%);
+  --wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255, 105, 0, 1) 0%,rgb(207, 46, 46) 100%);
+  --wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238, 238, 238) 0%,rgb(169, 184, 195) 100%);
+  --wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74, 234, 220) 0%,rgb(151, 120, 209) 20%,rgb(207, 42, 186) 40%,rgb(238, 44, 130) 60%,rgb(251, 105, 98) 80%,rgb(254, 248, 76) 100%);
+  --wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255, 206, 236) 0%,rgb(152, 150, 240) 100%);
+  --wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254, 205, 165) 0%,rgb(254, 45, 45) 50%,rgb(107, 0, 62) 100%);
+  --wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255, 203, 112) 0%,rgb(199, 81, 192) 50%,rgb(65, 88, 208) 100%);
+  --wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255, 245, 203) 0%,rgb(182, 227, 212) 50%,rgb(51, 167, 181) 100%);
+  --wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202, 248, 128) 0%,rgb(113, 206, 126) 100%);
+  --wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2, 3, 129) 0%,rgb(40, 116, 252) 100%);
+  --wp--preset--font-size--small: 13px;
+  --wp--preset--font-size--medium: 20px;
+  --wp--preset--font-size--large: 36px;
+  --wp--preset--font-size--x-large: 42px;
+  --wp--preset--font-family--inter: "Inter",sans-serif;
+  --wp--preset--font-family--cardo: Cardo;
+  --wp--preset--spacing--20: 0.44rem;
+  --wp--preset--spacing--30: 0.67rem;
+  --wp--preset--spacing--40: 1rem;
+  --wp--preset--spacing--50: 1.5rem;
+  --wp--preset--spacing--60: 2.25rem;
+  --wp--preset--spacing--70: 3.38rem;
+  --wp--preset--spacing--80: 5.06rem;
+  --wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, .2);
+  --wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, .4);
+  --wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, .2);
+  --wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1),6px 6px rgba(0, 0, 0, 1);
+  --wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);
+  --flatsome--header--sticky-height: 99px;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  color: #3d3d3d;
+  font-size: 114%;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.shop-container {
+  padding: 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+.product-small {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.product-small:hover {
+  transform: translateY(-5px);
+}
+
+.has-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.row-box-shadow-5-hover .col-inner:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.box {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.box:hover {
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.box-image {
+  position: relative;
+  padding-top: 100%;
+}
+
+.image-zoom-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.image-zoom-fade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.image-zoom-fade:hover img {
+  transform: scale(1.1);
+}
+
+.badge-container {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 20;
+}
+
+.badge {
+  background-color: #f03;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.onsale {
+  background: #f03;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.price-wrapper {
+  margin: 10px 0;
+  min-height: 39px;
+}
+
+.star-rating {
+  color: #f8e71c;
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price {
+  font-size: 18px;
+  color: #333;
+  font-weight: 600;
+  display: block;
+}
+
+del .woocommerce-Price-amount {
+  color: #666;
+  margin-right: 0.5rem;
+}
+
+ins {
+  text-decoration: none;
+}
+
+ins .woocommerce-Price-amount {
+  color: #f03;
+}
+
+.woocommerce-price-suffix {
+  font-size: 14px;
+  color: #666;
+}
+
+.add-to-cart-button {
+  margin-top: 15px;
+  min-height: 47px;
+}
+
+.add-to-cart-button a {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: transparent;
+  border: 2px solid #333;
+  color: #333;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.add-to-cart-button a:hover {
+  background: #333;
+  color: #fff;
+}
+
+.quick-view {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  padding: 8px 15px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.category {
+  color: #999;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.name.product-title {
+  margin: 0.5rem 0;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.name.product-title a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.name.product-title a:hover {
+  color: #f03;
+}
+
+.product-title {
+  font-size: 16px;
+  margin: 5px 0;
+  line-height: 1.4;
+  height: 46px;
+  overflow: hidden;
+}
+
+.product-title a {
+  color: #333;
+  text-decoration: none;
+}
+
+.box-text {
+  padding: 15px;
+}
+
+.title-wrapper {
+  margin-bottom: 10px;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+  .products {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Menu de categorías */
+.category-menu .group:hover .group-hover\:block {
+  display: block !important;
+}
+
+.category-menu .transform {
+  transition: transform 0.2s ease-in-out;
+}
+
+.category-menu .group:hover .transform {
+  transform: rotate(180deg);
+}
+
+.category-menu .sub-menu {
+  transition: max-height 0.3s ease-in-out;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.category-menu .group:hover .sub-menu {
+  max-height: 500px;
+}
